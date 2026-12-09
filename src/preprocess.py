@@ -8,6 +8,15 @@ def clean_data(raw_path="data/raw/spotify_tracks.csv", output_path="data/process
         df = df.drop(columns=['Unnamed: 0'])
     df = df.dropna().reset_index(drop=True)
     
+    df = df.drop_duplicates(subset=['track_id', 'track_genre']).reset_index(drop=True)
+    
+    invalid_mask = (
+        (df['duration_ms'] <= 0) |
+        (df['tempo'] <= 0) |
+        (df['time_signature'] == 0)
+    )
+    df = df[~invalid_mask].reset_index(drop=True)
+    
     df['is_popular'] = (df['popularity'] >= threshold).astype(int)
     
     cols_to_drop = ['popularity', 'artists', 'album_name', 'track_name']
