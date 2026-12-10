@@ -18,7 +18,7 @@ def clean_data(raw_path="data/raw/spotify_tracks.csv", output_path="data/process
     df = df[~invalid_mask].reset_index(drop=True)
 
     df['song_id'] = df['track_name'].str.lower() + '||' + df['artists'].str.lower()
-    df = df.sort_values('popularity', ascending=False).drop_duplicates('song_id')
+    df = df.sort_values('popularity', ascending=False, kind='stable').drop_duplicates('song_id')
 
     df['is_popular'] = (df['popularity'] >= threshold).astype(int)
     

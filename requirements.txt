@@ -1,13 +1,15 @@
-# Tested with Python 3.13
+# Use Python 3.13: the results in the notebooks were produced with Python 3.13.17
+# and the versions below. Another Python or library version can give slightly
+# different scores.
 #
 # Setup
 #   macOS / Linux:
-#     python3 -m venv .venv
+#     python3.13 -m venv .venv
 #     source .venv/bin/activate
 #     pip install -r requirements.txt
 #
 #   Windows (PowerShell):
-#     py -m venv .venv
+#     py -3.13 -m venv .venv
 #     .venv\Scripts\activate
 #     pip install -r requirements.txt
 #
