@@ -1,70 +1,67 @@
-# Prompt logs — EDA & Baseline model
+# PROMPT_LOG.md
 
-## EDA
+## Interaction 1 — Feature engineering et prévention du data leakage
 
-### Prompt 1 — EDA initiale
-**Objectif :** démarrer l’EDA du dataset Spotify Tracks.
-**Prompt :**
-"J’ai un dataset Spotify Tracks en CSV. Je veux faire une EDA rapide et propre en Python. Fais-moi un notebook avec pandas/seaborn qui charge le fichier, affiche shape, dtypes, valeurs manquantes, doublons, describe, et quelques distributions des variables principales. Fais simple, pas trop de blabla."
+**Contexte :** choix des features et préparation des données pour le baseline.
 
-**Résultat utilisé :** structure de base du notebook EDA, chargement et premières statistiques.
+**Prompt 1 :**
+"J'ai un dataset Spotify Tracks avec plein de colonnes (audio features, popularity, etc.). Je veux construire un modèle de classification pour prédire la target. Aide-moi à choisir les features pertinentes et à éviter le data leakage. Quelles colonnes je dois exclure absolument ? Comment gérer les variables catégorielles et les éventuelles colonnes ID ?"
 
-### Prompt 2 — Visualisations EDA
-**Objectif :** visualisations utiles pour comprendre le dataset.
-**Prompt :**
-"Maintenant fais-moi les plots les plus utiles pour une EDA Spotify : distribution de popularity, danceability, energy, valence, tempo, et une matrice de corrélation. Style lisible, pas trop chargé. Je veux pouvoir mettre les figures dans results/figures."
+**Prompt 2 :**
+"Pour mon baseline, je dois séparer X et y. Comment je m'assure que le split train/test est propre et qu'il n'y a pas de fuite d'information ? Est-ce que je dois faire le scaling avant ou après le split ? Montre-moi un exemple de pipeline sklearn simple qui évite le leakage."
 
-**Résultat utilisé :** figures EDA et matrice de corrélation.
+**Prompt 3 :**
+"J'ai des variables comme 'time_signature' ou 'key' qui sont catégorielles mais encodées en nombres. Est-ce que je dois les traiter comme catégorielles ou numériques ? Et pour 'explicit' (booléen), comment l'encoder proprement ?"
 
-### Prompt 3 — Nettoyage basique
-**Objectif :** nettoyage basique sans trop transformer les données.
-**Prompt :**
-"Propose-moi un code de nettoyage basique pour ce dataset : gérer les valeurs manquantes, vérifier les doublons, repérer les outliers importants, et lister les variables catégorielles. Je veux rester sur un truc simple pour un projet ML, pas un nettoyage de fou."
-
-**Résultat utilisé :** étapes de préparation et de nettoyage dans l’EDA.
-
-### Prompt 4 — Insights pour le baseline
-**Objectif :** résumé des insights pour justifier le baseline.
-**Prompt :**
-"À partir d’une EDA Spotify tracks, quels insights tu retiendrais pour justifier un baseline model ? Je veux 5–6 points max, orientés features à utiliser et pièges à éviter."
-
-**Résultat utilisé :** conclusion de l’EDA et choix des features du baseline.
+**Résultat utilisé :** sélection des features, exclusion des identifiants, pipeline avec ColumnTransformer et split stratifié.
 
 ---
 
-## Baseline model
+## Interaction 2 — Sélection des tests statistiques et vérification des hypothèses
 
-### Prompt 5 — Premier baseline
-**Objectif :** coder un premier baseline simple.
-**Prompt :**
-"Je veux un baseline model simple pour le dataset Spotify Tracks. Fais-moi un script Python avec train_test_split, un pipeline sklearn, standard scaler si besoin, et un modèle simple type logistic regression ou dummy classifier selon la target. Ajoute accuracy, f1-score, confusion matrix. Pas de deep learning, je veux un baseline rapide."
+**Contexte :** avant de modéliser, on veut vérifier les hypothèses (normalité, colinéarité, déséquilibre de classes).
 
-**Résultat utilisé :** première version du baseline model.
+**Prompt 1 :**
+"Je veux vérifier la normalité des variables numériques de mon dataset Spotify avant de faire des tests stats. Quels tests tu me conseilles (Shapiro-Wilk, Kolmogorov-Smirnov, Anderson-Darling) et comment je les applique facilement en Python ? Je veux aussi des QQ-plots."
 
-### Prompt 6 — Comparaison avec un modèle naïf
-**Objectif :** avoir une baseline naïve de comparaison.
-**Prompt :**
-"Ajoute un DummyClassifier pour comparer avec le vrai modèle. Je veux voir si mon baseline fait mieux qu’un modèle naïf. Fais-moi le code proprement et sauvegarde les résultats/figures dans results/figures."
+**Prompt 2 :**
+"Comment détecter la colinéarité entre les features audio (danceability, energy, loudness, etc.) ? Je pensais calculer la matrice de corrélation et le VIF. Tu peux me donner le code pour le VIF et m'expliquer comment interpréter les seuils ?"
 
-**Résultat utilisé :** comparaison baseline vs dummy.
+**Prompt 3 :**
+"Si je fais de la classification, comment je vérifie le déséquilibre de classes dans ma target ? Quelles métriques je dois regarder en priorité si les classes sont déséquilibrées ? Est-ce que je dois utiliser des techniques de rééchantillonnage ou plutôt ajuster les poids de classe ?"
 
-### Prompt 7 — Choix target et features
-**Objectif :** éviter le data leakage et choisir target/features.
-**Prompt :**
-"Aide-moi à choisir la target et les features pour un baseline Spotify sans data leakage. Je veux un truc simple : quelles colonnes garder, lesquelles exclure, et comment séparer X/y proprement."
+**Résultat utilisé :** tests de normalité, matrice de corrélation, VIF, analyse de la distribution des classes.
 
-**Résultat utilisé :** sélection des features et préparation de X et y.
+---
 
-### Prompt 8 — Mise en forme du notebook
-**Objectif :** rendre le notebook présentable.
-**Prompt :**
-"Transforme ce code baseline en notebook propre avec des sections Markdown : chargement des données, préparation, modèle baseline, évaluation, conclusion. Garde le code simple et lisible pour un rendu de projet."
+## Interaction 3 — Sélection du modèle et choix des métriques
 
-**Résultat utilisé :** notebook baseline final et structure du rendu.
+**Contexte :** choix du modèle baseline et des métriques d'évaluation.
 
-### Prompt 9 — Debug
-**Objectif :** debug rapide.
-**Prompt :**
-"J’ai une erreur sklearn dans mon baseline Spotify, probablement sur X/y ou les colonnes catégorielles. Peux-tu me donner une version corrigée simple sans changer toute la logique du code ?"
+**Prompt 1 :**
+"Pour mon baseline sur Spotify Tracks, je veux comparer plusieurs modèles simples : Logistic Regression, Random Forest, et un DummyClassifier. Quel modèle tu me conseilles de prendre comme baseline principal et pourquoi ? Je veux rester simple mais justifier le choix."
 
-**Résultat utilisé :** correction d’erreur dans le baseline.
+**Prompt 2 :**
+"Quelles métriques je dois utiliser pour évaluer mon modèle de classification ? Je pensais à accuracy, f1-score (macro/micro ?), et peut-être ROC-AUC. Mais si les classes sont déséquilibrées, l'accuracy est trompeuse. Aide-moi à choisir les métriques les plus adaptées et à les interpréter."
+
+**Prompt 3 :**
+"Comment je peux comparer objectivement deux modèles (par exemple Logistic Regression vs Random Forest) sur mon dataset ? Je veux utiliser la validation croisée. Quel type de CV (StratifiedKFold ?) et quelles métriques agréger ?"
+
+**Résultat utilisé :** choix du modèle baseline, métriques adaptées (f1 macro, ROC-AUC), comparaison via validation croisée.
+
+---
+
+## Interaction 4 — Hyperparameter tuning
+
+**Contexte :** optimisation des hyperparamètres du modèle retenu.
+
+**Prompt 1 :**
+"Je veux faire du hyperparameter tuning pour mon modèle (par exemple Random Forest) sur le dataset Spotify. Je veux utiliser GridSearchCV ou RandomizedSearchCV. Quels hyperparamètres sont les plus importants à tuner pour un Random Forest ? Et comment je choisis la grille de valeurs sans que ça prenne 3 heures ?"
+
+**Prompt 2 :**
+"Comment j'évite l'overfitting pendant le tuning ? Je veux utiliser une validation croisée imbriquée ou au moins un jeu de validation séparé. Tu peux me montrer un exemple de code propre avec GridSearchCV et un scoring adapté (f1_macro par exemple) ?"
+
+**Prompt 3 :**
+"Après le tuning, comment je sélectionne le meilleur modèle et je vérifie qu'il généralise bien ? Je veux évaluer sur le test set et comparer avec le baseline non tuné. Quelles précautions prendre pour ne pas biaiser l'évaluation ?"
+
+**Résultat utilisé :** grille de recherche, validation croisée, sélection du meilleur modèle, évaluation finale sur test set.
