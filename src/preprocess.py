@@ -27,7 +27,7 @@ def clean_data(raw_path="data/raw/spotify_tracks.csv", output_path="data/process
     
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     df.to_csv(output_path, index=False)
-    print(f"Succès ! Fichier propre sauvegardé dans {output_path} ({df.shape[0]} lignes, {df.shape[1]} colonnes)")
+    print(f"Saved in {output_path} ({df.shape[0]} lines, {df.shape[1]} columns)")
 
 if __name__ == "__main__":
     clean_data()
